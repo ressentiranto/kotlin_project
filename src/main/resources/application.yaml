@@ -1,0 +1,17 @@
+ktor:
+  deployment:
+    port: 8080
+  application:
+    modules:
+      - com.example.ApplicationKt.module
+
+database:
+  jdbcUrl: "jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:shop_db}"
+  user: "${DB_USER:shop_user}"
+  password: "${DB_PASSWORD:shop_pass}"
+
+jwt:
+  secret: "${JWT_SECRET:super-secret-key-please-change}"
+  issuer: "ktor-shop"
+  audience: "ktor-shop-users"
+  realm: "shop-api"
